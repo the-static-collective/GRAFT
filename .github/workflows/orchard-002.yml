@@ -47,6 +47,12 @@ jobs:
       - name: Native constraint translation and ablation
         run: node --test experiments/orchard-004/synesthesia.test.mjs
 
+      - name: Install FFmpeg if absent on CI runner
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
       - name: Render synthetic blind comparison and verify native MOTIF
         run: |
           test "$(git hash-object experiments/orchard-005/native/reason_spine.py)" = e8038ab4504523f6b15ace567d1a22b36583caff
