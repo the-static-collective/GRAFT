@@ -1,0 +1,23 @@
+name: ORCHARD 002 contract tests
+on:
+  pull_request:
+    paths:
+      - 'experiments/orchard-002/**'
+      - '.github/workflows/orchard-002.yml'
+  push:
+    branches: ['experiment/orchard-001-traveling-encounter']
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check original HUMKIN blob and exercise native contract
+        run: |
+          test "$(git hash-object experiments/orchard-002/native/humkin-links.mjs)" = fcd6bfc203a5b532315657b7aa69951a4061870a
+          node --test experiments/orchard-002/orchard.test.mjs
+          python -m unittest discover -s experiments/orchard-001 -v
