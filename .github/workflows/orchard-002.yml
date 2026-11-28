@@ -1,9 +1,10 @@
-name: ORCHARD 001–003 contract tests
+name: ORCHARD 001–004 contract tests
 on:
   pull_request:
     paths:
       - 'experiments/orchard-002/**'
       - 'experiments/orchard-003/**'
+      - 'experiments/orchard-004/**'
       - '.github/workflows/orchard-002.yml'
   push:
     branches: ['experiment/orchard-001-traveling-encounter']
@@ -41,3 +42,6 @@ jobs:
           test "$(git hash-object experiments/orchard-003/native/toaster/profiles/toaster-raster-1.json)" = acdb34ffc20c6ad49a37e3e7b517842f3dff938f
           test "$(git hash-object experiments/orchard-003/native/toaster/fixtures/analysis/sparse.v1.json)" = e157448dfb40de3c2bbf84576b3fcbae8fe7f168
           node --test experiments/orchard-003/bee.test.mjs
+
+      - name: Native constraint translation and ablation
+        run: node --test experiments/orchard-004/synesthesia.test.mjs
