@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,mkdtempSync,rmSync,existsSync} from 'node:fs';
+import {readFileSync,mkdtempSync,rmSync,existsSync,cpSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {blank,addBrowserFile} from '../orchard-002/native/humkin-links.mjs';
@@ -39,8 +39,9 @@ test('actual two-video render, identical decoded sound and separate blind key',(
  assert.equal(receipt(x.manifest,x.key,{...response,choice:'NEITHER'}).outcome,'unknown');
  assert.throws(()=>receipt(x.manifest,x.key,{...response,consent:false}),/consent/);
  assert.throws(()=>receipt(x.manifest,{...x.key,manifest_sha256:'wrong'},response),/key/);
+ if(process.env.ORCHARD_DEMO_DIR)cpSync(join(out,'participant'),process.env.ORCHARD_DEMO_DIR,{recursive:true,errorOnExist:true,force:false});
  console.log('NURSERY_RENDER '+JSON.stringify({clips:x.key.clips.map(c=>({label:c.label,sha256:c.sha256,decoded_audio_sha256:c.decoded_audio_sha256})),slot:f.review.slot,synthetic:true}));
  }finally{rmSync(tmp,{recursive:true,force:true});}
 });
 test('stale consent or mismatched source bytes refused before writes',()=>{const f=fixture(),tmp=mkdtempSync(join(tmpdir(),'nursery-'));try{const out=join(tmp,'study');assert.throws(()=>createSession(f.s,{...f.review,decision:'HOLD'},f.wav,out),/review/);assert.throws(()=>createSession(f.s,f.review,Buffer.from('wrong'),out),/hash/);assert.equal(existsSync(out),false);}finally{rmSync(tmp,{recursive:true,force:true});}});
-test('tampered native timeline refused',()=>{const f=fixture();const c=f.s.treatment.family.candidates.find(x=>x.slotIndex===f.review.slot);c.timeline.baseState.motion.amplitude=.99;assert.throws(()=>template(f.s,'peace',f.review.slot),/timeline integrity/);});
+test('tampered native timeline refused',()=>{const f=fixture();const changed=structuredClone(f.s);const c=changed.treatment.family.candidates.find(x=>x.slotIndex===f.review.slot);c.timeline.baseState.motion.amplitude=.99;assert.throws(()=>template(changed,'peace',f.review.slot),/timeline integrity/);});
