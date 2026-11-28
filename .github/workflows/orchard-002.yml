@@ -1,8 +1,9 @@
-name: ORCHARD 002 contract tests
+name: ORCHARD 001–003 contract tests
 on:
   pull_request:
     paths:
       - 'experiments/orchard-002/**'
+      - 'experiments/orchard-003/**'
       - '.github/workflows/orchard-002.yml'
   push:
     branches: ['experiment/orchard-001-traveling-encounter']
@@ -21,3 +22,22 @@ jobs:
           test "$(git hash-object experiments/orchard-002/native/humkin-links.mjs)" = fcd6bfc203a5b532315657b7aa69951a4061870a
           node --test experiments/orchard-002/orchard.test.mjs
           python -m unittest discover -s experiments/orchard-001 -v
+
+      - name: Verify native SIA and Toaster donor blobs and run Bee tests
+        run: |
+          test "$(git hash-object experiments/orchard-003/native/sia/canonical.mjs)" = 4f0db173a97c334fc881e552f857a4051542958e
+          test "$(git hash-object experiments/orchard-003/native/sia/observation.mjs)" = ada8e80e6665267a8a62bbacb3b73f42f3fc2758
+          test "$(git hash-object experiments/orchard-003/native/sia/derived.mjs)" = 650f9fb4fd75e3a708ca94a935657ef9456a6869
+          test "$(git hash-object experiments/orchard-003/native/sia/proposal.mjs)" = e3f32dc3a494467b1dbfd0ab742e6381aaf758c6
+          test "$(git hash-object experiments/orchard-003/native/sia/metabolizer.mjs)" = 16e8872be129ac0703583b6e4e9076ae1666b939
+          test "$(git hash-object experiments/orchard-003/native/toaster/canonical.cjs)" = 00b0231d001c6d51322d65a12153782cab2e6072
+          test "$(git hash-object experiments/orchard-003/native/toaster/prng.cjs)" = 01460f6760cb7af0581a4b7e406d7e6f0fe99d15
+          test "$(git hash-object experiments/orchard-003/native/toaster/schema.cjs)" = b5d629b91d00862671d3b176ed9c45cda4e3b005
+          test "$(git hash-object experiments/orchard-003/native/toaster/operations.cjs)" = 29a4854d363e40d2d0766df3a8af95ec078b151a
+          test "$(git hash-object experiments/orchard-003/native/toaster/resolver.cjs)" = 240aeb9abc1eaba50ca83a9545e9996b6a6d755f
+          test "$(git hash-object experiments/orchard-003/native/toaster/renderer-policy.cjs)" = 3fdd1750802861779bd72697c98fff76ffa0bb25
+          test "$(git hash-object experiments/orchard-003/native/toaster/candidate-family.cjs)" = 4bdf1a2115b60d34898ff0e501bca6ad7fc66fff
+          test "$(git hash-object experiments/orchard-003/native/toaster/constraints/porchlight.v1.json)" = 7e07d1645acbeff0bedfbf3e0fe778f589fc72e4
+          test "$(git hash-object experiments/orchard-003/native/toaster/profiles/toaster-raster-1.json)" = acdb34ffc20c6ad49a37e3e7b517842f3dff938f
+          test "$(git hash-object experiments/orchard-003/native/toaster/fixtures/analysis/sparse.v1.json)" = e157448dfb40de3c2bbf84576b3fcbae8fe7f168
+          node --test experiments/orchard-003/bee.test.mjs
