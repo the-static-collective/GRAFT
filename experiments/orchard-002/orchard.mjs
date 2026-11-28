@@ -77,6 +77,9 @@ function cli(){
   if(op==='prepare'){
     mkdirSync(out,{mode:0o700});
     putJson(out,'proposal.json',p.proposal);
+    // A local proposed crossing using MEMENTO's native frontmatter vocabulary.
+    const crossing=['---','id: orchard-'+digest(p.proposal).slice(0,24),'type: material','title: "ORCHARD local encounter"','status: seed','occurrence: proposal','outcome: pending','sources: ["sha256:'+p.proposal.witness.source_sha256+'", "sha256:'+p.proposal.music.source_sha256+'"]','proposed_claims: []','evidence_classes: ["local-byte-integrity"]','gate_owner: ""','decision_ref: ""','authority: none','tags: ["orchard"]','---','# ORCHARD local encounter','','## Encounter','','Passage: '+p.proposal.witness.passage+'. A local reading and a catalog-matched recording are available for review.','','## Interpretation','','No semantic or historical claim is admitted.','','## Counterpressure','','Checksum is not consent, and availability is not broadcast permission.','','## Gate','','Pending local owner decision. No ledger write.',''].join('\n');
+    put(out,'crossing.proposed.md',crossing);
     putJson(out,'review.template.json',{schema:'orchard.local-review/v0',proposal_sha256:digest(p.proposal),decision:'HOLD',reader_permission_attested:false,music_permission_attested:false,scope:'local-preview-only'});
     console.log('HOLD: review proposal and actual permissions locally');
   }else{
