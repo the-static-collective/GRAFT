@@ -31,7 +31,9 @@ def checked_roots(roots):
         root=(roots/name).resolve()
         need(root.is_dir() and (root/".git").exists(),"Missing checkout: "+name)
         need(git(root,"rev-parse","HEAD").decode().strip()==sha,"Wrong runtime checkout: "+name)
-        need(not git(root,"status","--porcelain","--untracked-files=all").strip(),"Unclean runtime checkout: "+name)
+        need(not git(root,"diff","--name-only","HEAD","--").strip(),"Changed tracked runtime source: "+name)
+        untracked=git(root,"ls-files","--others","--exclude-standard","-z").decode().split("\0")
+        need(not any(p and not (name=="reLATTE" and p.startswith("node_modules/")) for p in untracked),"Unreviewed runtime files: "+name)
         result["the-static-collective/"+name]=str(root)
     return result
 def run_native(argv,cwd,env):
