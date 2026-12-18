@@ -1,0 +1,222 @@
+{
+  "schema": "graft.fleet-map/v1",
+  "status": "inspection-only",
+  "observed": "2026-12-18",
+  "sources": [
+    {
+      "id": "relatte",
+      "repository": "reLATTE",
+      "commit": "d2f18b0a26d177c76ebfe45edcf93aa60c10fd49",
+      "path": "README.md",
+      "blob": "2e70033f20041c7908b54bdd0be2a3fea449cbea",
+      "role": "Crossing grammar and independent histories"
+    },
+    {
+      "id": "graft",
+      "repository": "GRAFT",
+      "commit": "f06fed6d055082fb9e9574037205bd4134b5ff68",
+      "path": "README.md",
+      "blob": "a4a5ee55cf349edba34842a6bfa5313d6fdba4b9",
+      "role": "Source-pinned organ composition"
+    },
+    {
+      "id": "graph",
+      "repository": "free-graph",
+      "commit": "ec0ad8743c5faac3f3675760bbafcbcb1df846c1",
+      "path": "docs/contract-v0.md",
+      "blob": "462af5fcfbc5d4955482d1ac65b39d629753b627",
+      "role": "Provenance traversal without promotion"
+    },
+    {
+      "id": "cannon",
+      "repository": "CANNON",
+      "commit": "b9e114c8dc5a978d6b156bcb7ce5d34152c9dc8c",
+      "path": ".github/workflows/branch-work-009.yml",
+      "blob": "33978086d5173c08a21b7212342a18f7a2484a03",
+      "role": "Exact-source bounded GHoT/reLATTE experiment"
+    },
+    {
+      "id": "ghot",
+      "repository": "GHoT",
+      "commit": "cf2c1302a196a4b33d654971b9c45a7e80de9ed8",
+      "path": "README.md",
+      "blob": "91e7ceb1918003feaa6e01c0bc45974ba54fbc87",
+      "role": "Body capabilities, liveness and recomposition"
+    },
+    {
+      "id": "workbench",
+      "repository": "static-workbench",
+      "commit": "53db559bbc510ad1003a0f8330d1673dcd04d7a0",
+      "path": "README.md",
+      "blob": "7bf7a1be78e0312b17cf3d9cf51b0d1a5a890d39",
+      "role": "Local operator surface and journal"
+    },
+    {
+      "id": "os",
+      "repository": "static-os",
+      "commit": "34f55292792fa40cb8ec838119cd3b5383560fcd",
+      "path": "docs/WHOLE-BODY-001.md",
+      "blob": "337ef27168ec36917453f6d9361c8fd94958f9ef",
+      "role": "Source-bundle candidate, no boot claim"
+    },
+    {
+      "id": "relay",
+      "repository": "reLATTE",
+      "commit": "69ddd67eb84049eec7ff8e040c465de078d98def",
+      "path": "slices/relay001-ghot-native-hold.md",
+      "blob": "aea4b84a331565208218d3b57228039f65d6fc95",
+      "role": "Native GHoT evidence RECEIVE/HOLD specimen"
+    },
+    {
+      "id": "signed",
+      "repository": "CANNON",
+      "commit": "a53b422c444834465469e38c1d80c88025f90f8e",
+      "path": "src/ghot-signed-030.mjs",
+      "blob": "c364125a1a01c80c46e853a9b09f674252954a53",
+      "role": "Independent signed GHoT ticket/receipt verifier"
+    },
+    {
+      "id": "workbench-graft",
+      "repository": "static-workbench",
+      "commit": "a3acd283f079402ae7dec989e35226d5a780ce5e",
+      "path": "static_workbench/graft_round.py",
+      "blob": "72a07368a0ac48ded3d37c039b9d60169cab5bea",
+      "role": "Human-declared proposal table"
+    },
+    {
+      "id": "idle",
+      "repository": "static-os",
+      "commit": "a4f10f5881e05784617e5eec13c5e69fe17c7dad",
+      "path": "docs/GHOT-IDLE-OPERATOR-001.md",
+      "blob": "d409f4aa15fb66585607b4ea2f07706a54a95c07",
+      "role": "Workbench idle operator pin"
+    }
+  ],
+  "relations": [
+    {
+      "from": "graft",
+      "to": "graph",
+      "status": "observed",
+      "qualifier": "GRAFT README documents native Free Graph traversal",
+      "sources": [
+        "graft",
+        "graph"
+      ]
+    },
+    {
+      "from": "graft",
+      "to": "cannon",
+      "status": "observed",
+      "qualifier": "GRAFT README documents ATTEND source-attendant with CANNON (different pinned revision)",
+      "sources": [
+        "graft",
+        "cannon"
+      ]
+    },
+    {
+      "from": "cannon",
+      "to": "ghot",
+      "status": "observed",
+      "qualifier": "CANNON 009 workflow declares pinned local GHoT hash (different GHoT revision)",
+      "sources": [
+        "cannon",
+        "ghot"
+      ]
+    },
+    {
+      "from": "cannon",
+      "to": "relatte",
+      "status": "observed",
+      "qualifier": "CANNON 009 workflow declares signed reLATTE HOLD (different reLATTE revision)",
+      "sources": [
+        "cannon",
+        "relatte"
+      ]
+    },
+    {
+      "from": "signed",
+      "to": "ghot",
+      "status": "observed",
+      "qualifier": "CANNON 010 implements independent verification of GHoT 030 records",
+      "sources": [
+        "signed",
+        "ghot"
+      ]
+    },
+    {
+      "from": "relay",
+      "to": "ghot",
+      "status": "observed",
+      "qualifier": "reLATTE relay documents GHoT evidence carried as HOLD",
+      "sources": [
+        "relay",
+        "ghot"
+      ]
+    },
+    {
+      "from": "os",
+      "to": "relatte",
+      "status": "observed",
+      "qualifier": "Whole Body describes pinned source bundling, not runtime execution",
+      "sources": [
+        "os",
+        "relatte"
+      ]
+    },
+    {
+      "from": "os",
+      "to": "ghot",
+      "status": "observed",
+      "qualifier": "Whole Body describes GHoT source inclusion",
+      "sources": [
+        "os",
+        "ghot"
+      ]
+    },
+    {
+      "from": "idle",
+      "to": "workbench",
+      "status": "observed",
+      "qualifier": "Static OS idle operator documents a different pinned Workbench revision",
+      "sources": [
+        "idle",
+        "workbench"
+      ]
+    },
+    {
+      "from": "workbench-graft",
+      "to": "graft",
+      "status": "proposed",
+      "qualifier": "Connect Workbench proposal table to GRAFT reviewed native source carrier",
+      "sources": [
+        "workbench-graft",
+        "graft"
+      ]
+    },
+    {
+      "from": "graft",
+      "to": "relatte",
+      "status": "proposed",
+      "qualifier": "Carry exact reviewed GRAFT output via native reLATTE receiver-local HOLD",
+      "sources": [
+        "graft",
+        "relatte"
+      ]
+    },
+    {
+      "from": "workbench",
+      "to": "os",
+      "status": "proposed",
+      "qualifier": "Expose one human-first fleet entrance in the OS after host and boot verification",
+      "sources": [
+        "workbench",
+        "os"
+      ]
+    }
+  ],
+  "non_claims": [
+    "Source observations do not establish current canon, runtime compatibility, signatures, owner consent, physical boot or live execution.",
+    "Observed edges describe documented or implemented seams, not a newly executed joint experiment.",
+    "No automatic source download, update, task dispatch, settlement, service startup or promotion."
+  ]
+}
