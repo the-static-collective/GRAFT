@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 # Load by filename, avoiding a collision with the Python inspect module.
 import importlib.util
-spec=importlib.util.spec_from_file_location("fleet_inspector",Path(__file__).with_name("inspect.py"))
+spec=importlib.util.spec_from_file_location("fleet_inspector",Path(__file__).with_name("fleet_inspect.py"))
 mod=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
 
