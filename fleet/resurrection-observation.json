@@ -1,0 +1,59 @@
+{
+  "schema": "battlestar.resurrection-observation/v1",
+  "date": "2026-12-18",
+  "scope": "fresh local container; archived native synthetic composition; separate from BATTLESTAR 002 native fleet proof",
+  "archive": "PEGASUS-030-POLYRHYTHM.zip",
+  "archive_sha256": "ad6d89749d73f60dab5e9c081a6985536751aa7c923ca2973df8649d2fecadce",
+  "registry_sha256": "a6c87fcf9218dbb64256f952e39a4c945f2eb333a020b2eb9cc27825c2ddc0e6",
+  "driver_git_blob": "3c9c67f216e61b8d9f44b8e8785af9bc00de5aa0",
+  "exact_tested_driver": true,
+  "archive_member_checks": 99,
+  "trials": [
+    {
+      "repo": "MOTIF",
+      "organ": "lineage-review",
+      "recovered_bytes": 1419,
+      "packet_bytes": 8372,
+      "packet_sha256": "4e475d2b4853b249474ab11744a906f14693367ffe78453b07654ae50d62b22d",
+      "source_blob_matched_github": true,
+      "missing_control": "ENOENT",
+      "native_tests_passed": 5,
+      "tampered_packet": "REFUSED",
+      "socket_probe": "PASSED",
+      "source_unchanged": true
+    },
+    {
+      "repo": "MEMENTO",
+      "organ": "rhizome",
+      "recovered_bytes": 4625,
+      "packet_bytes": 12634,
+      "packet_sha256": "00391e68e2309fdb93dacadc51485ed62a4db4f1c5bf73400b3f4c246ccac",
+      "source_blob_matched_github": true,
+      "missing_control": "ENOENT",
+      "native_tests_passed": 5,
+      "tampered_packet": "REFUSED",
+      "socket_probe": "PASSED",
+      "source_unchanged": true
+    },
+    {
+      "repo": "GRAFT",
+      "organ": "understory",
+      "recovered_bytes": 9470,
+      "packet_bytes": 19100,
+      "packet_sha256": "a1d07376d53262039df33b790fe6ee404634037a8141b557e4b8efa01da3069a",
+      "source_blob_matched_github": true,
+      "missing_control": "ENOENT",
+      "native_tests_passed": 5,
+      "tampered_packet": "REFUSED",
+      "socket_probe": "PASSED",
+      "source_unchanged": true
+    }
+  ],
+  "authority": "none",
+  "admission": "none",
+  "limits": [
+    "No full fleet resurrection, runtime dependency reconstruction, physical independence, or OS boot.",
+    "Archive member checks are relative to its own manifest; current outer hash is observed, not independently authenticated.",
+    "No archive payload or credentials published."
+  ]
+}
