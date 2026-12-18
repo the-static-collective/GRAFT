@@ -7,8 +7,8 @@ Stacked on GRAFT ATTEND-001 (73944d911e8fabb600533eb4e6b848b61ca49508), not a re
 Place trusted local Git checkouts named reLATTE, GRAFT, free-graph, CANNON, GHoT, static-workbench and static-os under a common parent. They need the pinned commit objects, not necessarily the pinned branch checked out. From this GRAFT branch:
 
 ```sh
-python3 fleet/inspect.py status /path/to/repos
-python3 fleet/inspect.py packet /path/to/repos > fleet-packet.json
+python3 fleet/fleet_inspect.py status /path/to/repos
+python3 fleet/fleet_inspect.py packet /path/to/repos > fleet-packet.json
 python3 /path/to/repos/free-graph/scripts/fg.py validate fleet-packet.json
 ```
 
