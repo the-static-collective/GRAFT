@@ -1,0 +1,64 @@
+name: BATTLESTAR 002 one-act verification
+on:
+  push:
+    branches: [graft/battlestar-002-one-act]
+    paths: [.github/workflows/battlestar-002.yml]
+permissions:
+  contents: read
+jobs:
+  native-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Local wrapper tests
+        run: python3 -m unittest discover -s fleet -p 'test_*.py'
+      - name: Fetch only pinned public source cuts in disposable checkouts
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import sys, json, subprocess
+          from pathlib import Path
+          sys.path.insert(0,"fleet")
+          from one_act import PINS
+          base=Path("/tmp/battlestar-donors");base.mkdir()
+          m=json.loads(Path("fleet/manifest.json").read_text())
+          cuts={}
+          for s in m["sources"]:
+              cuts.setdefault(s["repository"],set()).add(s["commit"])
+          for n,sha in PINS.items():cuts.setdefault(n,set()).add(sha)
+          # Original CANNON plan also reads a historical CANNON commit.
+          cuts["CANNON"].add("aabd276e4edb2ae4229ccf94eed8a7f561b17a0a")
+          for name,pins in sorted(cuts.items()):
+              root=base/name;root.mkdir()
+              def git(*args):
+                  subprocess.run(["git","-C",str(root),*args],check=True)
+              git("init","-q")
+              git("remote","add","origin","https://github.com/the-static-collective/"+name+".git")
+              for sha in sorted(pins):
+                  git("fetch","--quiet","--depth=1","--no-tags","--no-recurse-submodules","origin",sha)
+                  git("update-ref","refs/battlestar/pins/"+sha,sha)
+              git("checkout","--quiet","--detach",PINS.get(name,sorted(pins)[0]))
+          PY
+      - name: Install only reLATTE runtime dependency without lifecycle scripts
+        working-directory: /tmp/battlestar-donors/reLATTE
+        run: npm install --omit=dev --ignore-scripts --no-audit --no-fund --package-lock=false
+      - name: Explicit local act and cold verification
+        shell: bash
+        run: |
+          python3 fleet/one_act.py run /tmp/battlestar-donors /tmp/battlestar-review > /tmp/battlestar-run.json
+          python3 fleet/one_act.py verify /tmp/battlestar-donors /tmp/battlestar-review > /tmp/battlestar-verify.json
+          python3 - <<'PY'
+          import json
+          with open("/tmp/battlestar-verify.json") as f:r=json.load(f)
+          assert r["authority"]=="NONE" and r["decision"]=="HOLD"
+          print(json.dumps({"fleet_sources":r["fleet_sources"],"fleet_relations":r["fleet_relations"],"operation":r["native"]["ghot_operation"],"disposition":r["decision"],"remote_effects":r["native"]["remote_effects"],"receipt_signatures_cold_verified":r["native"]["receipt_signatures_cold_verified"]}))
+          PY
